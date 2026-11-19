@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/PQBlocks/cnsa2-pki-auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/PQBlocks/cnsa2-pki-auditor/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](package.json)
-[![Status](https://img.shields.io/badge/status-alpha-orange.svg)](package.json)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D25-brightgreen.svg)](package.json)
+[![Status](https://img.shields.io/badge/status-Production--Ready-059669.svg)](package.json)
 
 > High-assurance X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards with SARIF and CycloneDX 1.6 CBOM export.
 
