@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards with SARIF and CycloneDX 1.6 CBOM output.",
   "license": "Apache-2.0",
+  "engines": {
+    "node": ">=25.0.0"
+  },
   "main": "./lib/index.js",
   "module": "./lib/index.js",
   "browser": "./lib/index.js",
