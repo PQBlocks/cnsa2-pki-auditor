@@ -99,30 +99,17 @@ cnsa2-pki-audit scan ./certs --deadline 2030-12-31 --format cbom > cbom.xml
 ### Quickstart
 
 ```javascript
-const { auditEstate, verifyCertificate } = require('@pqblocks/cnsa2-pki-auditor');
+import { auditEstate, verifyCertificate } from '@pqblocks/cnsa2-pki-auditor';
 
-async function main() {
-  // 1. Audit an entire estate
-  const report = await auditEstate({
-    paths: ['./certs'],
-    deadline: '2030-12-31',
-    scanDate: '2026-11-20',
-  });
+// Audit certificate directory or PEM files against CNSA 2.0
+const result = await auditEstate({
+  paths: [],
+  deadline: '2030-12-31',
+  scanDate: '2026-11-20',
+});
 
-  console.log('Total Certs Inspected:', report.summary.total);
-  console.log('Conformant Certs:', report.summary.conformant);
-  console.log('Due for Replacement:', report.summary.due);
-
-  // 2. Verify an individual certificate PEM string
-  const verdict = verifyCertificate(certPemString, {
-    deadline: '2030-12-31',
-    scanDate: '2026-11-20',
-  });
-
-  console.log('Single Cert Status:', verdict.status); // 'conformant' | 'due' | 'disallowed'
-}
-
-main().catch(console.error);
+console.log('Audited certificates:', result.summary.total);
+console.log('Errors:', result.summary.errors);
 ```
 
 ---
