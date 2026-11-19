@@ -1,0 +1,204 @@
+{
+  "ml_dsa_oids": {
+    "id-ml-dsa-44": {
+      "arc": "sigAlgs 17",
+      "name": "ML-DSA-44",
+      "family": "ML-DSA",
+      "surface": "signature",
+      "category": 2
+    },
+    "id-ml-dsa-65": {
+      "arc": "sigAlgs 18",
+      "name": "ML-DSA-65",
+      "family": "ML-DSA",
+      "surface": "signature",
+      "category": 3
+    },
+    "id-ml-dsa-87": {
+      "arc": "sigAlgs 19",
+      "name": "ML-DSA-87",
+      "family": "ML-DSA",
+      "surface": "signature",
+      "category": 5
+    }
+  },
+  "ml_kem_oids": {
+    "id-alg-ml-kem-512": {
+      "arc": "kems 1",
+      "name": "ML-KEM-512",
+      "family": "ML-KEM",
+      "surface": "key-establishment",
+      "category": 1
+    },
+    "id-alg-ml-kem-768": {
+      "arc": "kems 2",
+      "name": "ML-KEM-768",
+      "family": "ML-KEM",
+      "surface": "key-establishment",
+      "category": 3
+    },
+    "id-alg-ml-kem-1024": {
+      "arc": "kems 3",
+      "name": "ML-KEM-1024",
+      "family": "ML-KEM",
+      "surface": "key-establishment",
+      "category": 5
+    }
+  },
+  "slh_dsa_oids": {
+    "id-slh-dsa-sha2-128s": {
+      "arc": "sigAlgs 20",
+      "name": "SLH-DSA-SHA2-128s",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 1
+    },
+    "id-slh-dsa-sha2-128f": {
+      "arc": "sigAlgs 21",
+      "name": "SLH-DSA-SHA2-128f",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 3
+    },
+    "id-slh-dsa-sha2-192s": {
+      "arc": "sigAlgs 22",
+      "name": "SLH-DSA-SHA2-192s",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 1
+    },
+    "id-slh-dsa-sha2-192f": {
+      "arc": "sigAlgs 23",
+      "name": "SLH-DSA-SHA2-192f",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 3
+    },
+    "id-slh-dsa-sha2-256s": {
+      "arc": "sigAlgs 24",
+      "name": "SLH-DSA-SHA2-256s",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 1
+    },
+    "id-slh-dsa-sha2-256f": {
+      "arc": "sigAlgs 25",
+      "name": "SLH-DSA-SHA2-256f",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 5
+    },
+    "id-slh-dsa-shake-128s": {
+      "arc": "sigAlgs 26",
+      "name": "SLH-DSA-SHAKE-128s",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 1
+    },
+    "id-slh-dsa-shake-128f": {
+      "arc": "sigAlgs 27",
+      "name": "SLH-DSA-SHAKE-128f",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 3
+    },
+    "id-slh-dsa-shake-192s": {
+      "arc": "sigAlgs 28",
+      "name": "SLH-DSA-SHAKE-192s",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 1
+    },
+    "id-slh-dsa-shake-192f": {
+      "arc": "sigAlgs 29",
+      "name": "SLH-DSA-SHAKE-192f",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 3
+    },
+    "id-slh-dsa-shake-256s": {
+      "arc": "sigAlgs 30",
+      "name": "SLH-DSA-SHAKE-256s",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 1
+    },
+    "id-slh-dsa-shake-256f": {
+      "arc": "sigAlgs 31",
+      "name": "SLH-DSA-SHAKE-256f",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 5
+    },
+    "id-slh-dsa-sha2-256s": {
+      "arc": "sigAlgs 32",
+      "name": "SLH-DSA-SHA2-256s",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 1,
+      "digestStrength": 5
+    },
+    "id-slh-dsa-sha2-256f": {
+      "arc": "sigAlgs 33",
+      "name": "SLH-DSA-SHA2-256f",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 5,
+      "digestStrength": 5
+    },
+    "id-slh-dsa-shake-128f": {
+      "arc": "sigAlgs 34",
+      "name": "SLH-DSA-SHAKE-128f",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 3,
+      "digestStrength": 5
+    },
+    "id-slh-dsa-shake-256f": {
+      "arc": "sigAlgs 35",
+      "name": "SLH-DSA-SHAKE-256f",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 5,
+      "digestStrength": 5
+    },
+    "id-slh-dsa-shake-192f": {
+      "arc": "sigAlgs 36",
+      "name": "SLH-DSA-SHAKE-192f",
+      "family": "SLH-DSA",
+      "surface": "signature",
+      "category": 3,
+      "digestStrength": 5
+    }
+  },
+  "classical_oids": {
+    "rsa_with_sha256": {
+      "arc": "1.2.840.113549.1.1.11",
+      "name": "rsaWithSHA256",
+      "family": "RSA",
+      "surface": "signature",
+      "category": 2
+    },
+    "ecdsa_with_sha256": {
+      "arc": "1.2.840.10045.4.3.2",
+      "name": "ecdsa-with-sha256",
+      "family": "ECDSA",
+      "surface": "signature",
+      "category": 3
+    },
+    "ed25519": {
+      "arc": "1.3.101.112",
+      "name": "Ed25519",
+      "family": "EdDSA",
+      "surface": "signature",
+      "category": 5
+    },
+    "ed448": {
+      "arc": "1.3.101.113",
+      "name": "Ed448",
+      "family": "EdDSA",
+      "surface": "signature",
+      "category": 5
+    }
+  }
+}

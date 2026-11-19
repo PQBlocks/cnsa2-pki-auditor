@@ -1,0 +1,181 @@
+#!/usr/bin/env node
+'use strict';
+
+const { auditEstate } = require('../src/audit-estate.js');
+const { getAdapter } = require('../src/adapters/index.js');
+const fs = require('node:fs');
+const path = require('node:path');
+
+(async () => {
+  const args = process.argv.slice(2);
+
+  // Simple argument parsing matching test expectations
+  let pathArg = null;
+  let deadline = null;
+  let profile = 'cnsa2.0';
+  let maxFiles = 100000;
+  let scanDate = undefined;
+  let fmt = 'text';
+
+  // Parse arguments
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === 'scan' && i + 1 < args.length) {
+      // path argument follows 'scan'
+      i++;
+      if (i < args.length) {
+        pathArg = args[i];
+      }
+    } else if (arg === '--deadline' && i + 1 < args.length) {
+      i++;
+      if (i < args.length) {
+        deadline = args[i];
+      }
+    } else if (arg === '--profile' && i + 1 < args.length) {
+      i++;
+      if (i < args.length) {
+        profile = args[i];
+      }
+    } else if (arg === '--max-files' && i + 1 < args.length) {
+      i++;
+      if (i < args.length) {
+        const n = parseInt(args[i], 10);
+        if (!isNaN(n) && n > 0) {
+          maxFiles = n;
+        } else {
+          console.error("Error: exceeds --max-files");
+          process.exit(2);
+        }
+      }
+    } else if (arg === '--scan-date' && i + 1 < args.length) {
+      i++;
+      if (i < args.length) {
+        scanDate = args[i];
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(scanDate)) {
+          console.error("Error: invalid scan-date");
+          process.exit(2);
+        }
+      }
+    } else if (arg === '--format' && i + 1 < args.length) {
+      i++;
+      if (i < args.length) {
+        fmt = args[i];
+        if (!['json', 'text', 'sarif', 'cbom'].includes(fmt)) {
+          console.error("Error: Invalid format (supported: text, json, sarif, cbom)");
+          process.exit(2);
+        }
+      }
+    }
+  }
+
+  // Validate required arguments
+  if (!pathArg) {
+    console.error("Error: missing <path>");
+    process.exit(2);
+  }
+
+  // Check if path exists
+  if (!fs.existsSync(pathArg)) {
+    console.error(`Error: path ${pathArg} not found`);
+    process.exit(2);
+  }
+
+  // Validate deadline (required)
+  if (deadline === null || deadline === undefined) {
+    console.error("Error: E_TYPE - deadline is required");
+    process.exit(1);
+  }
+
+  // Validate profile
+  try {
+    if (typeof profile !== 'string') {
+      console.error("Error: E_TYPE - profile must be a string");
+      process.exit(1);
+    }
+    const p = profile.toLowerCase();
+    const allowed = new Set(['cnsa2.0', 'cnsa-2.0', 'fips-140-2', 'fips1402']);
+    if (!allowed.has(p)) {
+      console.error("Error: E_TYPE - unsupported profile");
+      process.exit(1);
+    }
+    profile = p;
+  } catch (err) {
+    if (err.code === 'E_TYPE') {
+      console.error(`Error: ${err.message}`);
+      process.exit(1);
+    }
+    throw err;
+  }
+
+  // Validate scanDate if provided
+  if (scanDate !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(scanDate)) {
+    console.error("Error: invalid scan-date");
+    process.exit(2);
+  }
+
+  // Call the library function. The maxFiles cap is enforced by the library
+  // (single source of truth, §1.8) so the CLI and API cannot drift.
+  try {
+    const result = await auditEstate({
+      paths: [pathArg],
+      deadline,
+      profile,
+      maxFileBytes: 10_000_000,
+      maxFiles,
+      scanDate,
+    });
+
+    // Handle output format. sarif|cbom go through the S13 adapter contract so
+    // the CLI and the library share one emitter (spec §5 S13).
+    if (fmt === 'json') {
+      console.log(JSON.stringify(result));
+    } else if (fmt === 'sarif' || fmt === 'cbom') {
+      process.stdout.write(getAdapter(fmt).emit(result));
+    } else {
+      // text format - basic summary
+      console.log('Audit Results:');
+      console.log('Summary:');
+      console.log(`  total: ${result.summary.total}`);
+      console.log(`  conformant: ${result.summary.conformant}`);
+      console.log(`  due: ${result.summary.due}`);
+      console.log(`  deprecated: ${result.summary.deprecated}`);
+      console.log(`  disallowed: ${result.summary.disallowed}`);
+      console.log(`  unknown: ${result.summary.unknown}`);
+      console.log(`  scanDate: ${result.scanDate}`);
+      if (result.findings.length > 0) {
+        console.log('\nFindings:');
+        result.findings.forEach(f => console.log(`  - ${f.oid}: ${f.surface} (deadline ${f.deadline})`));
+      }
+      if (result.verdicts.length > 0) {
+        console.log('\nVerdicts:');
+        result.verdicts.forEach(v => console.log(`  - ${v.status}: ${v.reason}`));
+      }
+    }
+
+    // §1.4: exit 1 if any verdict status equals failOn (default 'due')
+    const failOn = 'due';
+    const hasFailOnVerdict = result.verdicts.some(v => v.status === failOn);
+    process.exit(hasFailOnVerdict ? 1 : 0);
+  } catch (err) {
+    // §1.8/E19: the --max-files cap is a resource/usage error (exit 2), even
+    // though it shares E_SIZE with the byte cap (§1.7, exit 1). Match the
+    // message family first so the two cannot be confused.
+    if (/exceeds --max-files/.test(err.message) || /timeout/.test(err.message)) {
+      console.error(`Error: ${err.message}`);
+      process.exit(2);
+    } else if (err.code === 'E_TYPE') {
+      console.error(`Error: ${err.message}`);
+      process.exit(1);
+    } else if (err.code === 'E_SIZE') {
+      console.error(`Error: ${err.message}`);
+      process.exit(1);
+    } else if (err.code === 'E_PROGRESS' || err.code === 'E_VERIFY') {
+      console.error(`Error: ${err.message}`);
+      process.exit(2);
+    } else {
+      // Default for other errors
+      console.error(`Error: ${err.message}`);
+      process.exit(2);
+    }
+  }
+})();

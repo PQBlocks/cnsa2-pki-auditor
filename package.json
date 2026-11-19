@@ -1,0 +1,84 @@
+{
+  "name": "@pqblocks/cnsa2-pki-auditor",
+  "version": "0.1.0",
+  "description": "X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards with SARIF and CycloneDX 1.6 CBOM output.",
+  "license": "Apache-2.0",
+  "main": "./lib/index.js",
+  "module": "./lib/index.js",
+  "browser": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "sideEffects": false,
+  "bin": {
+    "cnsa2-pki-audit": "./bin/cnsa2-pki-audit"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./adapters": "./src/adapters/index.js",
+    "./audit-estate": "./lib/audit-estate.js",
+    "./streaming": "./lib/streaming.js",
+    "./serialization": "./lib/serialization.js",
+    "./registry": "./lib/audit-estate.js",
+    "./errors": "./lib/errors.js",
+    "./auditEstate": "./lib/audit-estate.js",
+    "./auditStream": "./lib/streaming.js",
+    "./verifyCertificate": "./lib/verify.js",
+    "./loadRegistry": "./lib/audit-estate.js",
+    "./buildReport": "./lib/reporting.js",
+    "./generateSARIF": "./lib/reporting.js",
+    "./generateCBOM": "./lib/reporting.js",
+    "./parsePEM": "./lib/serialization.js",
+    "./parseDER": "./lib/serialization.js"
+  },
+  "author": "Govind Dubey <govinddubeycse@gmail.com> (PQBlocks)",
+  "contributors": [
+    "Govind Dubey <govinddubeycse@gmail.com>",
+    "The PQBlocks Authors"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PQBlocks/cnsa2-pki-auditor.git"
+  },
+  "homepage": "https://pqblocks.github.io/packages/cnsa2-pki-auditor/",
+  "bugs": {
+    "url": "https://github.com/PQBlocks/cnsa2-pki-auditor/issues"
+  },
+  "keywords": [
+    "cnsa-2-0",
+    "pqc",
+    "post-quantum",
+    "cryptography",
+    "x509",
+    "pki",
+    "sarif",
+    "cbom",
+    "cyclonedx",
+    "fips203",
+    "fips204",
+    "fips205",
+    "ml-dsa",
+    "ml-kem",
+    "pqblocks"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "src/",
+    "lib/",
+    "bin/",
+    "package.json",
+    "README.md",
+    "brief/",
+    "brief/golden-vectors/"
+  ],
+  "scripts": {
+    "build": "mkdir -p lib && cp src/index.js lib/index.js && cp src/audit-estate.js lib/audit-estate.js && cp src/serialization.js lib/serialization.js && cp src/streaming.js lib/streaming.js && cp src/reporting.js lib/reporting.js && cp src/verify.js lib/verify.js && cp src/der.js lib/der.js && cp src/errors.js lib/errors.js && cp src/registry.json lib/registry.json && cp -r src/adapters lib/adapters && cp src/index.d.ts lib/index.d.ts",
+    "prepack": "npm run build",
+    "pretest": "npm run build",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "ajv": "^8.0.0",
+    "ajv-draft-04": "^1.0.0"
+  }
+}

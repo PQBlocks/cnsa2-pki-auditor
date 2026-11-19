@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "@pqblocks/cnsa2-pki-auditor"
+authors:
+  - family-names: Dubey
+    given-names: Govind
+    email: govinddubeycse@gmail.com
+  - name: "The PQBlocks Authors"
+version: 0.1.0
+date-released: 2026-11-20
+repository-code: "https://github.com/PQBlocks/cnsa2-pki-auditor"
+license: Apache-2.0
+keywords:
+  - post-quantum
+  - pqc
+  - cnsa-2-0
+  - x509
+  - pki
+  - sarif
+  - cbom

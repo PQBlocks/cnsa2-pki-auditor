@@ -1,0 +1,75 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "cnsa2-pki-audit",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/PQBlocks/cnsa2-pki-auditor",
+          "rules": [
+            {
+              "id": "CNSA2-PARAM-001",
+              "name": "Cnsa2ParameterFloor",
+              "shortDescription": {
+                "text": "CNSA 2.0 parameter-level floor check for certificate signature algorithms"
+              },
+              "fullDescription": {
+                "text": "Verifies that the certificate signature algorithm OID meets the profile strength floor and is not past its registry disallowDate as of the scan date."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "cnsa2"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "CNSA2-PARAM-001",
+          "level": "note",
+          "message": {
+            "text": "conformant: meets-floor (as-of 2026-11-14)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cert:CN=test-auditor-cert"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "cnsa2-pki-audit/sha256": "01fe60f8920666a0fa45e786228b89d8ecac803fe4dc4c062ca29dda7cf8a596"
+          },
+          "properties": {
+            "vuln-status": "none",
+            "status": "conformant",
+            "reason": "meets-floor",
+            "scanDate": "2026-11-14",
+            "fingerprint": "01fe60f8920666a0fa45e786228b89d8ecac803fe4dc4c062ca29dda7cf8a596"
+          }
+        }
+      ],
+      "properties": {
+        "status": "complete",
+        "scanDate": "2026-11-14",
+        "toolFingerprint": "ade66dc2e8f63d74906e3d164a6f8eb29ba5adc427aca4a1ede6a0a646e46f9b"
+      }
+    }
+  ]
+}

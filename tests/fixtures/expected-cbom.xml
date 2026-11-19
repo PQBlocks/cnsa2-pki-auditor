@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bom xmlns="http://cyclonedx.org/schema/bom/1.6" serialNumber="urn:uuid:cdf3ea93-643a-56f2-870c-045a1b074dd9" version="1">
+  <metadata>
+    <timestamp>2026-11-14T00:00:00Z</timestamp>
+    <component type="application" bom-ref="cnsa2-pki-audit-tool">
+      <name>cnsa2-pki-audit</name>
+      <version>0.1.0</version>
+    </component>
+    <properties><property name="cnsa2-pki-audit:scanDate">2026-11-14</property></properties>
+  </metadata>
+  <components>
+    <component type="cryptographic-asset" bom-ref="cert-0-01fe60f8920666a0">
+      <name>CN=test-auditor-cert (ML-DSA-87)</name>
+      <properties>
+        <property name="vuln-status">none</property>
+        <property name="cnsa2-pki-audit:verdict">conformant</property>
+        <property name="cnsa2-pki-audit:reason">meets-floor</property>
+        <property name="cnsa2-pki-audit:scanDate">2026-11-14</property>
+        <property name="cnsa2-pki-audit:fingerprint-sha256">01fe60f8920666a0fa45e786228b89d8ecac803fe4dc4c062ca29dda7cf8a596</property>
+      </properties>
+      <cryptoProperties>
+        <assetType>certificate</assetType>
+        <certificateProperties>
+          <subjectName>CN=test-auditor-cert</subjectName>
+          <issuerName>CN=test-auditor-cert</issuerName>
+          <notValidBefore>2026-11-13T16:53:35.000Z</notValidBefore>
+          <notValidAfter>2027-11-13T16:53:35.000Z</notValidAfter>
+          <certificateFormat>X.509</certificateFormat>
+        </certificateProperties>
+      </cryptoProperties>
+    </component>
+  </components>
+</bom>
