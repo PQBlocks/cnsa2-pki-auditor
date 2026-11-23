@@ -1,8 +1,8 @@
 # Official ACVP vectors — provenance (R1; R17 denominator preservation)
 
 Set: acvp `ML-DSA-sigVer-FIPS204` (vsId 42; FIPS 204; sigVer AFT).
-Source: NIST ACVP server (gen-val), cached at `~/.cache/af-vectors/ACVP-Server/gen-val/json-files/ML-DSA-sigVer-FIPS204/`
-(retrieved there by the factory's vector fetch, 2026-10-07). Files vendored
+Source: NIST ACVP server (gen-val), cached at `~/.cache/pqc-vectors/ACVP-Server/gen-val/json-files/ML-DSA-sigVer-FIPS204/`
+(retrieved there by the test vector fetch, 2026-10-07). Files vendored
 byte-identical into this directory on 2026-11-15; hashes below.
 
 | File | sha256 | Role |

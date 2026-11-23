@@ -153,7 +153,7 @@ Please report security issues **privately** through GitHub Private Vulnerability
 [Report a Vulnerability](https://github.com/PQBlocks/cnsa2-pki-auditor/security/advisories/new)
 
 Alternatively, file an issue or contact the maintainer directly:
-- **Author:** Govind Dubey (`govinddubeycse@gmail.com`)
+- **Author:** Govind Dubey (`govinddubeycse+pqblocks@gmail.com`)
 
 *For threat models and defensive invariants, see [SECURITY_NOTES.md](SECURITY_NOTES.md).*
 
