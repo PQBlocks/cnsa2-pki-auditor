@@ -22,4 +22,23 @@ jobs:
       - run: npm install -g npm@latest
       - run: npm ci || npm install --no-audit --no-fund
       - run: node --test
-      - run: npm publish --provenance --access public
+      - name: Check if already published on npm
+        id: check_npm
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8')).name;
+          const ver = process.env.TAG_NAME.replace(/^v/, '');
+          let exists = false;
+          try {
+            const out = execFileSync('npm', ['view', `${pkg}@${ver}`, 'version'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+            exists = (out === ver);
+          } catch (_) {}
+          console.log(`npm ${pkg}@${ver} already exists: ${exists}`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `exists=${exists}\n`);
+          JS
+      - if: steps.check_npm.outputs.exists != 'true'
+        run: npm publish --provenance --access public
