@@ -30,29 +30,6 @@ As enterprise public key infrastructures transition to post-quantum cryptography
 
 ---
 
-## Architecture
-
-```
-+-------------------------------------------------------------------------+
-|                        @pqblocks/cnsa2-pki-auditor                      |
-+-------------------------------------------------------------------------+
-|                                                                         |
-|  [ Directory Walk / File Stream ] ---> [ Hardened DER / ASN.1 Parser ]  |
-|                                                     |                   |
-|                                                     v                   |
-|  [ CNSA 2.0 Profile Registry ]  <--- [ OID & Parameter Classifier ]     |
-|          |                                          |                   |
-|          v                                          v                   |
-|  [ Policy & Expiry Engine ]     ---> [ Chain & Signature Verifier ]     |
-|                                                     |                   |
-|                                                     v                   |
-|  [ Enterprise Adapters ]        ---> [ SARIF 2.1.0 | CycloneDX CBOM ]   |
-|                                                                         |
-+-------------------------------------------------------------------------+
-```
-
----
-
 ## Installation
 
 ```bash
@@ -114,6 +91,47 @@ const result = await auditEstate({
 
 console.log('Audited certificates:', result.summary.total);
 console.log('Errors:', result.summary.errors);
+```
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TD
+    IN["Certificate Paths / PEM or DER Bundles"] --> WALK["audit-estate.js (makeWalker, maxFiles) & streaming.js (auditStream)"]
+    WALK --> SER["serialization.js (parsePEM / pemToDer) & der.js (TLV Walker)"]
+    SER --> VER["audit-estate.js (verdictFor) & verify.js (verifyCertificate, buildChain)"]
+    REG["registry.json (loadRegistry, CNSA2_CATEGORY_FLOOR = 5)"] --> VER
+    VER --> REP["reporting.js (buildReport)"]
+    REP --> SARIF["reporting.js (generateSARIF - OASIS SARIF 2.1.0)"]
+    REP --> CBOM["reporting.js (generateCBOM - CycloneDX 1.6 XML)"]
+```
+
+```mermaid
+sequenceDiagram
+    participant Caller as "CLI / API Caller"
+    participant Engine as "audit-estate.js / streaming.js"
+    participant Parser as "serialization.js & der.js"
+    participant Registry as "registry.json (loadRegistry)"
+    participant Verifier as "verify.js (verifyCertificate)"
+    participant Reporter as "reporting.js"
+
+    Caller->>Engine: auditEstate({ paths, deadline, scanDate, profile })
+    Engine->>Registry: loadRegistry(customPath)
+    Registry-->>Engine: OID category & disallowDate table
+    loop Each certificate up to maxFiles
+        Engine->>Parser: parsePEM / parseDER
+        Parser-->>Engine: DER bytes & SPKI OID
+        Engine->>Verifier: evaluate signature OID, expiry, and chain
+        Verifier-->>Engine: CertificateVerdict (conformant / due / deprecated / disallowed / unknown)
+    end
+    Engine->>Reporter: buildReport(verdicts)
+    Reporter-->>Caller: AuditEstateResult
+    opt Enterprise export
+        Caller->>Reporter: generateSARIF(report) or generateCBOM(report)
+        Reporter-->>Caller: SARIF 2.1.0 JSON or CycloneDX 1.6 XML
+    end
 ```
 
 ---
