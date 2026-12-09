@@ -4,6 +4,8 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D25-brightgreen.svg)](package.json)
 [![Status](https://img.shields.io/badge/status-Stable-059669.svg)](package.json)
+[![npm version](https://img.shields.io/npm/v/@pqblocks/cnsa2-pki-auditor.svg)](https://www.npmjs.com/package/@pqblocks/cnsa2-pki-auditor)
+[![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-059669.svg)](https://pqblocks.github.io/packages/cnsa2-pki-auditor/)
 
 > High-assurance X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards with SARIF and CycloneDX 1.6 CBOM export.
 
@@ -60,6 +62,8 @@ npm install @pqblocks/cnsa2-pki-auditor
 # Or install globally for CLI use
 npm install -g @pqblocks/cnsa2-pki-auditor
 ```
+
+Package & documentation: [npm (`@pqblocks/cnsa2-pki-auditor`)](https://www.npmjs.com/package/@pqblocks/cnsa2-pki-auditor) · [PQBlocks Docs](https://pqblocks.github.io/packages/cnsa2-pki-auditor/)
 
 ---
 
